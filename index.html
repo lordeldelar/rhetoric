@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>علم البيان والبلاغة · ثانوية عامة 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Reem+Kufi:wght@400;500;600;700&family=Scheherazade+New:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Lateef:wght@200;300;400;500;600;700;800&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    :root {
+      --bg-light: #faf9f6;
+      --paper: #ffffff;
+      --ink: #1a1f2e;
+      --primary: #0f6b4f;
+      --primary-light: #16a370;
+      --accent-gold: #d4a017;
+      --accent-red: #c0392b;
+      --soft-border: #d5e0d8;
+      --muted: #4a6055;
+      --glass-bg: rgba(255,255,255,0.65);
+      --neon-1: #0f6b4f;
+      --neon-2: #d4a017;
+      --neon-3: #2980b9;
+    }
+    body {
+      background: var(--bg-light);
+      color: var(--ink);
+      font-family: 'Cairo', sans-serif;
+      font-size: 17px;
+      line-height: 1.9;
+      overflow-x: hidden;
+      transition: background 0.3s, color 0.3s;
+    }
+    body.dark {
+      --bg-light: #080e0a;
+      --paper: #0e1a12;
+      --ink: #e0ece4;
+      --soft-border: #1a2e20;
+      --muted: #6a9070;
+      --glass-bg: rgba(14,26,18,0.7);
+    }
+    h1,h2,h3,h4 { font-family: 'Aref Ruqaa', 'Scheherazade New', serif; }
+
+    /* ─── HEADER ─── */
+    .custom-header {
+      background: linear-gradient(135deg, #0a2e1e 0%, #0f4a30 50%, #0a2e1e 100%);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 22px 28px;
+      box-sizing: border-box;
+      flex-wrap: wrap;
+      gap: 14px;
+      border-bottom: 3px solid var(--accent-gold);
+      position: relative;
+      overflow: hidden;
+    }
+    /* الصور بتاعت التطراف  */
+     .custom-header {
+      background-color: #1ED6B1;
+      display: flex;
+      /* توزيع العناصر بحيث يكون النص في المنتصف تماماً */
+      justify-content: space-between; 
+      align-items: center;
+      width: 100%;
+      padding: 10px 20px;
+      box-sizing: border-box;
+      flex-wrap: nowrap;
+    }
+
+    .image-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      /* هذا السطر يضمن توزيع المساحة بالتساوي ليظل النص في المركز */
+      flex: 1; 
+    }
+
+    /* محاذاة المجموعة اليمنى لأقصى اليمين */
+    .image-group.right {
+      align-items: flex-end;
+    }
+
+    /* محاذاة المجموعة اليسرى لأقصى اليسار */
+    .image-group.left {
+      align-items: flex-start;
+    }
+
+    .rotating-img {
+      width: 80px; /* صغرت الحجم قليلاً ليتناسب مع الهواتف */
+      height: 80px;
+      border-radius: 50%;
+      background: #1e2a4a;
+      object-fit: cover;
+      border: 2px solid #128616;
+      box-shadow: 0 0 15px #00FF09;
+      animation: spin 10s linear infinite;
+    }
+
+    @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+    .animated-text {
+      background: linear-gradient(to right,#00fbff,#FF0000,#108007,#ffff00,#00fbff);
+      background-size: 300% auto;
+      -webkit-background-clip: text; 
+      background-clip: text;
+      color: transparent; 
+      font-weight: bold; 
+      display: inline-block;
+      animation: flow-colors 4s linear infinite;
+      white-space: nowrap; /* لمنع نزول الكلمة لسطر جديد */
+    }
+
+    /* ─── COVER ─── */
+    .cover {
+      min-height: 82vh;
+      background: linear-gradient(160deg, #040d07 0%, #071a0e 55%, #040d07 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; padding: 60px 20px;
+    }
+    .cover::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(15,107,79,0.15) 0%, transparent 40%),
+        radial-gradient(ellipse at 80% 30%, rgba(212,160,23,0.10) 0%, transparent 35%),
+        radial-gradient(ellipse at 60% 80%, rgba(41,128,185,0.08) 0%, transparent 30%);
+      pointer-events: none;
+    }
+    /* Decorative arabesque lines */
+    .cover::after {
+      content: '❧ ✦ ❧';
+      position: absolute;
+      bottom: 60px;
+      font-size: 28px;
+      color: rgba(212,160,23,0.3);
+      letter-spacing: 20px;
+      font-family: serif;
+    }
+    .cover-badge {
+      border: 1px solid rgba(212,160,23,0.5);
+      padding: 7px 26px; font-size: 14px; letter-spacing: 3px;
+      color: var(--accent-gold); margin-bottom: 32px; font-weight: 600;
+      background: rgba(0,0,0,0.3); backdrop-filter: blur(6px); border-radius: 40px;
+      font-family: 'Amiri', serif;
+    }
+    .cover-title {
+      font-family: 'Lateef', 'Scheherazade New', serif;
+      font-size: clamp(60px,13vw,110px);
+      font-weight: 700; color: #fff; line-height: 1.1; text-align: center;
+    }
+    .cover-title .green  { color: #4ade80; }
+    .cover-title .gold   { color: #fbbf24; }
+    .cover-title .blue   { color: #93c5fd; }
+    .cover-title .small {
+      font-family: 'Amiri', serif;
+      font-size: clamp(14px,2.5vw,22px); font-weight: 400;
+      color: rgba(255,255,255,0.55); display: block;
+      letter-spacing: 2px; margin-top: 20px;
+    }
+    .cover-ornament {
+      font-family: 'Scheherazade New', serif;
+      color: rgba(212,160,23,0.5);
+      font-size: 32px;
+      margin-top: 30px;
+      letter-spacing: 12px;
+      animation: fadeInOut 4s ease-in-out infinite;
+    }
+    @keyframes fadeInOut { 0%,100%{opacity:0.3} 50%{opacity:0.9} }
+
+    /* ─── TOP BAR ─── */
+    .top-bar {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between;
+      background: var(--paper);
+      backdrop-filter: blur(12px);
+      padding: 12px 24px;
+      border-bottom: 2px solid var(--soft-border);
+      position: sticky; top: 0; z-index: 50;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    .search-wrapper { display: flex; gap: 8px; flex: 2 1 280px; }
+    #searchInput {
+      flex: 1; padding: 10px 20px;
+      border: 2px solid var(--soft-border); border-radius: 60px;
+      font-family: 'Cairo', sans-serif; font-size: 15px;
+      background: var(--bg-light); color: var(--ink);
+    }
+    #searchInput:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(15,107,79,0.2); }
+    #searchBtn {
+      background: var(--primary); color: white; border: none; border-radius: 60px;
+      padding: 0 22px; font-weight: 700; font-size: 15px; cursor: pointer; transition: 0.2s;
+      font-family: 'Cairo', sans-serif;
+    }
+    #searchBtn:hover { background: #0a4d38; transform: scale(0.97); }
+    .dark-toggle {
+      background: var(--primary); color: white; border: none; border-radius: 60px;
+      padding: 8px 20px; font-weight: 700; font-size: 14px; cursor: pointer;
+      display: flex; align-items: center; gap: 8px; margin-right: 12px;
+      font-family: 'Cairo', sans-serif; transition: 0.2s;
+    }
+    .dark-toggle:hover { background: #0a4d38; transform: scale(0.97); }
+    .search-results {
+      max-height: 250px; overflow-y: auto; background: var(--paper);
+      border-radius: 24px; margin-top: 8px; padding: 8px;
+      box-shadow: 0 15px 30px -10px rgba(0,0,0,0.15);
+      list-style: none; display: none; position: absolute; width: 100%; z-index: 60;
+    }
+    .search-results li { padding: 10px 16px; border-radius: 40px; cursor: pointer; font-family: 'Cairo', sans-serif; }
+    .search-results li:hover { background: var(--primary); color: white; }
+    .progress-container { width: 100%; height: 4px; background: var(--soft-border); }
+    .progress-bar {
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--accent-gold), #2980b9);
+      width: 0%; transition: width 0.1s;
+    }
+
+    /* ─── TOC ─── */
+    .toc-wrap { background: #040d07; padding: 32px 20px; }
+    .toc-title {
+      color: var(--accent-gold); font-weight: 700; letter-spacing: 4px;
+      margin-bottom: 22px; font-size: 22px; text-align: center;
+      font-family: 'Aref Ruqaa', serif;
+    }
+    .cards-gallery { display: flex; flex-wrap: wrap; gap: 14px 22px; list-style: none; max-width: 1100px; margin: 0 auto; justify-content: center; }
+    .cards-gallery a {
+      color: #a0c4b0; text-decoration: none; font-size: 17px; font-weight: 600;
+      padding: 10px 22px; border-radius: 60px;
+      background: rgba(255,255,255,0.04); border: 1.5px solid rgba(212,160,23,0.2);
+      display: inline-flex; align-items: center; gap: 10px;
+      backdrop-filter: blur(4px); position: relative; overflow: hidden;
+      font-family: 'Amiri', serif; transition: all 0.3s;
+    }
+    .cards-gallery a:hover {
+      color: white; transform: translateY(-3px) scale(1.02);
+      background: rgba(15,107,79,0.3);
+      border-color: var(--accent-gold);
+      box-shadow: 0 8px 20px rgba(15,107,79,0.3);
+    }
+
+    /* ─── MAIN CONTENT ─── */
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+    .chapter { padding: 70px 0 40px; border-bottom: 1px solid var(--soft-border); }
+    .chapter-header { display: flex; align-items: center; gap: 18px; margin-bottom: 30px; }
+    .chapter-icon {
+      font-size: 44px; background: var(--glass-bg); width: 82px; height: 82px;
+      border-radius: 28px; display: flex; align-items: center; justify-content: center;
+      backdrop-filter: blur(8px); border: 2px solid var(--soft-border);
+      transition: all 0.4s; flex-shrink: 0;
+      box-shadow: 0 4px 15px rgba(15,107,79,0.1);
+    }
+    .chapter-icon:hover { transform: rotate(8deg) scale(1.1); border-color: var(--accent-gold); box-shadow: 0 0 20px rgba(212,160,23,0.4); }
+    .chapter-title {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: clamp(22px,4.5vw,36px); font-weight: 700;
+    }
+    h3 {
+      font-family: 'Noto Naskh Arabic', serif;
+      font-size: clamp(17px,3vw,22px); margin: 32px 0 14px; color: var(--primary);
+      position: relative; padding-right: 16px;
+    }
+    h3::before {
+      content: '◆';
+      position: absolute; right: 0;
+      color: var(--accent-gold); font-size: 12px; top: 6px;
+    }
+    h4 { font-family: 'Noto Naskh Arabic', serif; font-size: 18px; }
+
+    /* ─── CARDS ─── */
+    .bio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 28px 0; }
+    .bio-card {
+      background: var(--paper); color: var(--ink); border-radius: 28px; padding: 22px 24px;
+      border: 1px solid var(--soft-border);
+      position: relative; transition: transform 0.3s, box-shadow 0.3s;
+      overflow: hidden;
+    }
+    .bio-card::after {
+      content: '';
+      position: absolute; top: 0; right: 0;
+      width: 4px; height: 100%;
+      background: linear-gradient(180deg, var(--primary), var(--accent-gold));
+      border-radius: 0 28px 28px 0;
+    }
+    .bio-card:hover { transform: translateY(-5px); box-shadow: 0 20px 30px -10px rgba(15,107,79,0.15); }
+    .bio-card h4 { margin-bottom: 10px; color: var(--primary); }
+    .bio-card ul { padding-right: 20px; }
+    .bio-card li { margin-bottom: 6px; font-family: 'Amiri', serif; font-size: 17px; }
+
+    /* ─── PULLQUOTE ─── */
+    .pullquote {
+      border-right: 6px solid var(--primary); padding: 18px 28px; margin: 30px 0;
+      background: rgba(15,107,79,0.06); border-radius: 0 50px 50px 0;
+      font-weight: 600; font-size: 18px; font-family: 'Amiri', serif;
+      line-height: 2;
+    }
+
+    /* ─── TABLES ─── */
+    .table-bio { width: 100%; border-collapse: collapse; margin: 28px 0; background: var(--paper); border-radius: 20px; overflow: hidden; border: 1px solid var(--soft-border); }
+    .table-bio th { background: var(--primary); color: white; padding: 14px 18px; text-align: right; font-family: 'Noto Naskh Arabic', serif; font-size: 16px; }
+    .table-bio td { padding: 13px 18px; border-bottom: 1px solid var(--soft-border); font-family: 'Amiri', serif; font-size: 16px; }
+    .table-bio tr:last-child td { border-bottom: none; }
+    .table-bio tr:nth-child(even) td { background: rgba(15,107,79,0.03); }
+
+    /* ─── QUIZ ─── */
+    .quiz-section {
+      background: var(--paper); border-radius: 36px; padding: 28px 30px; margin: 40px 0;
+      border: 1px solid var(--soft-border); box-shadow: 0 10px 25px -8px rgba(0,0,0,0.06);
+    }
+    .quiz-section h3 { font-family: 'Aref Ruqaa', serif; font-size: 22px; color: var(--primary); margin: 0 0 16px; padding-right: 0; }
+    .quiz-section h3::before { display: none; }
+    .quiz-question { font-weight: 700; margin: 22px 0 10px; font-family: 'Amiri', serif; font-size: 18px; color: var(--ink); }
+    .quiz-options label {
+      display: flex; align-items: center; gap: 12px; padding: 10px 18px;
+      background: var(--bg-light); border-radius: 60px; margin-bottom: 8px;
+      cursor: pointer; transition: 0.2s; border: 1px solid var(--soft-border);
+      font-family: 'Cairo', sans-serif; font-size: 15px;
+    }
+    .quiz-options label:hover { background: var(--primary); color: white; transform: translateX(-5px); }
+    .quiz-feedback { margin-top: 16px; font-weight: 700; color: var(--primary); font-size: 18px; font-family: 'Cairo', sans-serif; }
+
+    /* ─── ZTONA BOX ─── */
+    .ztona-box {
+      background: linear-gradient(135deg, rgba(15,107,79,0.08), rgba(212,160,23,0.08));
+      padding: 24px 28px; border-radius: 36px; margin: 28px 0;
+      border: 1.5px solid rgba(212,160,23,0.3);
+      border-right: 6px solid var(--accent-gold);
+      position: relative; line-height: 2.2;
+      font-family: 'Amiri', serif; font-size: 17px;
+    }
+    .ztona-box .ztona-title {
+      font-family: 'Aref Ruqaa', serif; font-size: 20px; font-weight: 700;
+      color: var(--accent-gold); display: block; margin-bottom: 12px;
+    }
+
+    /* ─── FORMULA BOX ─── */
+    .formula-box {
+      background: linear-gradient(135deg, #040d07, #071a0e);
+      color: #c8e6d8; padding: 22px 28px; border-radius: 22px; margin: 18px 0;
+      text-align: center; font-size: 21px; font-weight: 700; letter-spacing: 1px;
+      border: 1px solid rgba(15,107,79,0.4);
+      box-shadow: 0 0 30px rgba(15,107,79,0.12);
+      font-family: 'Scheherazade New', serif; line-height: 1.8;
+    }
+
+    /* ─── EXAMPLE BOX ─── */
+    .example-box {
+      background: linear-gradient(135deg, rgba(41,128,185,0.06), rgba(52,152,219,0.04));
+      border: 1px solid rgba(41,128,185,0.25);
+      border-right: 5px solid #2980b9;
+      border-radius: 18px; padding: 18px 22px; margin: 14px 0;
+      font-size: 16px; line-height: 2.2;
+    }
+    .example-box .ex-title { color: #2980b9; font-weight: 800; font-size: 14px; letter-spacing: 2px; margin-bottom: 8px; display: block; font-family: 'Reem Kufi', sans-serif; }
+    .ex-word { color: #fbbf24; font-weight: 800; }
+    .ex-rule { color: #4ade80; font-weight: 700; }
+    .ex-note { color: var(--muted); font-size: 14px; margin-top: 6px; display: block; font-family: 'Cairo', sans-serif; }
+
+    /* ─── RULE HIGHLIGHT ─── */
+    .rule-highlight {
+      background: rgba(15,107,79,0.06); border: 1.5px dashed var(--primary);
+      border-radius: 16px; padding: 16px 22px; margin: 16px 0;
+      font-size: 16px; line-height: 2; font-family: 'Amiri', serif;
+    }
+    .rule-highlight strong { color: var(--primary); }
+
+    /* ─── SCHOOL BADGE ─── */
+    .school-badge {
+      display: inline-block; font-family: 'Aref Ruqaa', serif;
+      font-size: clamp(14px,2.5vw,18px); padding: 8px 26px;
+      border-radius: 60px; margin-bottom: 20px; font-weight: 700; letter-spacing: 1px;
+    }
+
+    /* ─── KW TAGS ─── */
+    .kw-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+    .kw-tag {
+      background: rgba(15,107,79,0.10); color: var(--primary);
+      border: 1px solid rgba(15,107,79,0.3); padding: 5px 18px;
+      border-radius: 40px; font-size: 15px; font-weight: 600; font-family: 'Amiri', serif;
+    }
+
+    /* ─── COMPARISON TABLE WRAPPER ─── */
+    .comp-wrap { overflow-x: auto; margin: 18px 0; }
+
+    /* ─── SPECIAL ARABIC VERSE BOX ─── */
+    .verse-box {
+      background: linear-gradient(135deg, #040d07, #071a0e);
+      border: 1px solid rgba(212,160,23,0.4);
+      border-radius: 22px; padding: 24px 30px; margin: 20px 0;
+      text-align: center;
+      font-family: 'Scheherazade New', serif;
+      font-size: 22px; color: #e8d5a0; line-height: 2;
+      position: relative;
+    }
+    .verse-box::before, .verse-box::after {
+      content: '❁';
+      position: absolute; top: 12px;
+      color: rgba(212,160,23,0.4); font-size: 18px;
+    }
+    .verse-box::before { right: 20px; }
+    .verse-box::after { left: 20px; }
+
+    /* ─── FOOTER ─── */
+    .footer-main { background: #020805; border-top: 3px solid var(--accent-gold); padding: 48px 24px 28px; margin-top: 50px; }
+    .footer-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+    .footer-brand-name {
+      font-family: 'Aref Ruqaa', serif; font-size: clamp(26px,5vw,40px);
+      font-weight: 700; letter-spacing: 3px;
+      background: linear-gradient(90deg, #60a5fa, #fbbf24, #4ade80, #60a5fa);
+      background-size: 300% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      animation: brandShine 4s linear infinite; display: inline-block;
+    }
+    @keyframes brandShine { 0%{background-position:0% center} 100%{background-position:300% center} }
+    .footer-tagline { color: #5a7060; margin-bottom: 20px; font-family: 'Amiri', serif; font-size: 18px; }
+    .footer-divider { height: 1px; background: linear-gradient(90deg, transparent, var(--accent-gold), transparent); margin: 28px 0; }
+    .footer-buttons { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+    .footer-btn {
+      background: #0e1a12; color: #c8e6d8; padding: 12px 26px; border-radius: 60px;
+      text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 10px;
+      transition: 0.3s; border: 1px solid rgba(212,160,23,0.3);
+      font-family: 'Cairo', sans-serif; font-size: 14px;
+    }
+    .footer-btn:hover { background: var(--primary); transform: translateY(-4px); border-color: var(--accent-gold); color: white; }
+    .footer-copy { color: #4a6050; margin-top: 28px; font-size: 14px; font-family: 'Cairo', sans-serif; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 640px) {
+      .bio-grid { grid-template-columns: 1fr; }
+      .chapter-title { font-size: 22px; }
+      .cover-title { font-size: clamp(40px,12vw,70px); }
+      .quiz-section { padding: 20px 16px; }
+      .ztona-box { padding: 18px 18px; }
+      .top-bar { padding: 10px 14px; }
+      .dark-toggle { padding: 8px 12px; font-size: 13px; }
+      .table-bio { font-size: 14px; }
+      .table-bio th, .table-bio td { padding: 10px 12px; }
+      .formula-box { font-size: 17px; padding: 16px 16px; }
+      .custom-header { justify-content: center; }
+      .verse-box { font-size: 18px; padding: 18px 18px; }
+      h3 { font-size: 17px; }
+    }
+    @media (max-width: 480px) {
+      .chapter-header { flex-direction: column; align-items: flex-start; }
+      .chapter-icon { width: 62px; height: 62px; font-size: 30px; }
+    }
+
+    /* ─── DARK MODE ADJUSTMENTS ─── */
+    body.dark .bio-card { background: #0e1a12; border-color: #1a2e20; }
+    body.dark .quiz-section { background: #0e1a12; border-color: #1a2e20; }
+    body.dark .quiz-options label { background: #071208; border-color: #1a2e20; }
+    body.dark .pullquote { background: rgba(15,107,79,0.12); }
+    body.dark .table-bio { background: #0e1a12; }
+    body.dark .rule-highlight { background: rgba(15,107,79,0.10); }
+    body.dark #searchInput { background: #0e1a12; border-color: #1a2e20; color: #e0ece4; }
+    body.dark .top-bar { background: #0e1a12; border-color: #1a2e20; }
+    body.dark .search-results { background: #0e1a12; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<div class="custom-header">
+  <div class="image-group left">
+    <img src="https://files.catbox.moe/ishu2f.jpg" class="rotating-img">
+    <span class="animated-text">𝑰 𝒂𝒎 『 ÄḶ.ḊЁḶṚ 』</span>
+  </div>
+
+  <div style="text-align:center; flex: 2;">
+    <h2 class="animated-text">『 ÄḶ.ḊЁḶṚ 』</h2>
+    <h2 class="animated-text" style="display:block; margin: 0;">&</h2>
+    <h2 class="animated-text">『 Ḷ.Ö.Ṛ.Ḋ 』</h2>
+  </div>
+
+  <div class="image-group right">
+    <img src="https://files.catbox.moe/vhspzu.jpg" class="rotating-img">
+    <span class="animated-text">𝑰 𝒂𝒎『 Ḷ.Ö.Ṛ.Ḋ 』</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════ COVER ═══════════════ -->
+<div class="cover">
+  <div class="cover-badge">📖 عِلْمُ البَيَانِ والبَلَاغَةِ · ثانوية عامة 2026</div>
+  <h1 class="cover-title">
+    <span class="gold">عِلْمُ</span>
+    <span class="green"> البَيَانِ</span>
+    <span class="blue"> والبَلَاغَةِ</span>
+    <span class="small">التشبيه · الاستعارة · الكناية · المجاز المرسل · المحسنات البديعية · علم المعاني</span>
+  </h1>
+  <div class="cover-ornament">❧ ✦ ❧ ✦ ❧</div>
+</div>
+
+<!-- ═══════════════ TOP BAR ═══════════════ -->
+<div class="top-bar">
+  <div style="display:flex;flex:1;align-items:center;gap:10px;flex-wrap:wrap;">
+    <div style="position:relative;flex:3;">
+      <div class="search-wrapper">
+        <input type="text" id="searchInput" placeholder="ابحث... (تشبيه، استعارة، كناية، مجاز...)" />
+        <button id="searchBtn">🔍 بحث</button>
+      </div>
+      <ul class="search-results" id="searchResults"></ul>
+    </div>
+    <button class="dark-toggle" id="darkModeToggle">🌙 وضع ليلي</button>
+  </div>
+</div>
+<div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+
+<!-- ═══════════════ TOC ═══════════════ -->
+<div class="toc-wrap">
+  <div class="container">
+    <div class="toc-title">📜 فهرس المحتوى — علم البيان والبلاغة</div>
+    <ul class="cards-gallery">
+      <li><a href="#ch-m1" style="border-left:5px solid #fbbf24;">🪞 التشبيه (Simile)</a></li>
+      <li><a href="#ch-m2" style="border-left:5px solid #a78bfa;">🌟 الاستعارة (Metaphor)</a></li>
+      <li><a href="#ch-m3" style="border-left:5px solid #60a5fa;">📝 الكناية (Metonymy)</a></li>
+      <li><a href="#ch-m4" style="border-left:5px solid #34d399;">🔄 المجاز المرسل</a></li>
+      <li><a href="#ch-m5" style="border-left:5px solid #fb923c;">💎 المحسنات البديعية — المعنوية</a></li>
+      <li><a href="#ch-m6" style="border-left:5px solid #f87171;">🎵 المحسنات البديعية — اللفظية</a></li>
+      <li><a href="#ch-m7" style="border-left:5px solid #22d3ee;">🧠 علم المعاني</a></li>
+    </ul>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ═══════════════ CH 1: التشبيه ═══════════════ -->
+<section class="chapter" id="ch-m1">
+  <div class="chapter-header">
+    <div class="chapter-icon">🪞</div>
+    <h2 class="chapter-title" style="color:#fbbf24;">المبحث الأول · التشبيه (Simile)</h2>
+  </div>
+
+  <div class="pullquote font-amiri">
+    علم البيان هو فرع من فروع البلاغة، وظيفته «Graphics» بتاع اللغة. يُعلّمك كيف تُعبّر عن المعنى الواحد بطرق مختلفة: تشبيه، استعارة، كناية، مجاز. وكل طريقة لها جمالها وتأثيرها الخاص.
+  </div>
+
+  <h3>أ- تعريف التشبيه</h3>
+  <div class="rule-highlight">
+    هو <strong>ربط بين شيئين أو أكثر</strong> في صفة مشتركة (وجه الشبه) باستخدام أداةٍ للربط بينهما.
+    <br><span style="color:var(--muted);font-size:15px;">مثال: «العلمُ كالنور» — المشبَّه: العلم | الأداة: كاف | المشبَّه به: النور | وجه الشبه: الهداية والإضاءة</span>
+  </div>
+
+  <h3>ب- أركان التشبيه الأربعة</h3>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>1️⃣ المشبَّه</h4>
+      <p>هو الشيء الذي نريد وصفه أو توضيحه. يكون في بداية الجملة غالباً.</p>
+      <p><span class="ex-word">مثال:</span> <span class="ex-rule">«العلمُ» في «العلمُ كالنور»</span></p>
+    </div>
+    <div class="bio-card">
+      <h4>2️⃣ المشبَّه به</h4>
+      <p>هو الشيء الذي يُشبَّه به المشبَّه، ويكون أوضح منه في الصفة المشتركة.</p>
+      <p><span class="ex-word">مثال:</span> <span class="ex-rule">«النور» في «العلمُ كالنور»</span></p>
+    </div>
+    <div class="bio-card">
+      <h4>3️⃣ الأداة</h4>
+      <p>هي الكلمة التي تربط المشبَّه بالمشبَّه به.</p>
+      <p><span class="ex-word">أمثلة:</span> <span class="ex-rule">مثل، كأن، الكاف، يشبه، يحاكي</span></p>
+    </div>
+    <div class="bio-card">
+      <h4>4️⃣ وجه الشبه</h4>
+      <p>هي الصفة المشتركة بين المشبَّه والمشبَّه به، وهي العلة التي جعلت الشاعر يشبّه.</p>
+      <p><span class="ex-word">مثال:</span> <span class="ex-rule">الهداية والإضاءة في «العلمُ كالنور»</span></p>
+    </div>
+  </div>
+
+  <h3>ج- أنواع التشبيه (حسب الأركان)</h3>
+  <table class="table-bio">
+    <tr><th>النوع</th><th>تعريفه</th><th>مثال</th></tr>
+    <tr>
+      <td><strong>مُفصَّل</strong></td>
+      <td>ذُكرت الأركان الأربعة كلها (المشبَّه + الأداة + المشبَّه به + وجه الشبه)</td>
+      <td>«الجندي كالأسد في الشجاعة» ✔ كل الأركان موجودة</td>
+    </tr>
+    <tr>
+      <td><strong>مُجمَل</strong></td>
+      <td>محذوف منه وجه الشبه أو الأداة (الجندي أسدٌ في الشجاعة) أو (الجندي كالأسد)</td>
+      <td>«الجندي أسدٌ في الشجاعة» — حُذفت الأداة</td>
+    </tr>
+    <tr>
+      <td><strong>بليغ</strong></td>
+      <td>حُذف منه الأداة ووجه الشبه معاً، فبقي المشبَّه والمشبَّه به فقط</td>
+      <td>«الجندي أسدٌ» — أقوى وأبلغ</td>
+    </tr>
+    <tr>
+      <td><strong>تمثيلي</strong></td>
+      <td>تشبيه حالة بحالة (صورة بصورة) — يكون فيه المشبَّه والمشبَّه به صورتين مركّبتين</td>
+      <td>«كالشمعة تُحرق نفسها لتُضيء غيرها»</td>
+    </tr>
+    <tr>
+      <td><strong>ضمني</strong></td>
+      <td>لا يُوضع فيه المشبَّه والمشبَّه به صريحَين، بل يُفهم من مضمون الكلام (غالباً في البيت الثاني)</td>
+      <td>يكون في حكمة أو خبرة تُثبَّت بصورة ضمنية</td>
+    </tr>
+  </table>
+
+  <div class="ztona-box">
+    <span class="ztona-title">🔑 زتونة التشبيه — الخلاصة</span>
+    في الامتحان: بعد ما تلقى التشبيه، هيسألك عن «سر جماله»:
+    <br>• <strong>التشخيص:</strong> لو شبّهت حاجة جامدة بـ (إنسان).
+    <br>• <strong>التجسيم:</strong> لو شبّهت حاجة معنوية (مجردة) بحاجة مادية.
+    <br>• <strong>التوضيح:</strong> لو شبّهت حاجة (مادية) أو (معنى مبهم) بشيء مشهور وواضح.
+    <br><br>⚠️ <strong>ملاحظة:</strong> سر جمال الكناية ثابت دائماً: «الإتيان بالمعنى مصحوباً بالدليل عليه في إيجاز وتجسيم».
+  </div>
+
+  <div class="quiz-section">
+    <h3>📋 اختبر نفسك — التشبيه</h3>
+    <div id="quiz1"></div>
+    <button class="dark-toggle" id="checkQuiz1" style="margin-top:18px;">✅ تحقق من الإجابات</button>
+    <div id="quiz1Feedback" class="quiz-feedback"></div>
+  </div>
+</section>
+
+<!-- ═══════════════ CH 2: الاستعارة ═══════════════ -->
+<section class="chapter" id="ch-m2">
+  <div class="chapter-header">
+    <div class="chapter-icon">🌟</div>
+    <h2 class="chapter-title" style="color:#a78bfa;">المبحث الثاني · الاستعارة (Metaphor)</h2>
+  </div>
+
+  <div class="pullquote font-amiri">
+    الاستعارة هي في الأصل «تشبيه بليغ» <strong>حُذف أحد طرفيه</strong>. وهي نوعان، لا يُخلو منهما امتحان:
+    <br>• <strong>استعارة مكنية:</strong> يُذكر فيها المشبَّه ويُحذف المشبَّه به، ويُبقى على لازمة منه.
+    <br>• <strong>استعارة تصريحية:</strong> يُذكر فيها المشبَّه به ويُحذف المشبَّه وتُصرَّح بـالمشبَّه به.
+  </div>
+
+  <h3>أ- الاستعارة المكنية — تفصيل</h3>
+  <div class="rule-highlight">
+    <strong>تعريفها:</strong> يُذكر المشبَّه، ويُحذف المشبَّه به، ونُبقي على <strong>شيء يُلازمه (قرينة)</strong> توحي به.
+    <br>يعني: «أنا بحذف المشبَّه به نفسه بس بأخلي حاجة من صفاته تتكلم عنه».
+  </div>
+  <div class="example-box">
+    <span class="ex-title">✦ مثال استعارة مكنية</span>
+    «الضحك يفزّ القلوبَ» 
+    <br><span class="ex-word">المشبَّه:</span> <span class="ex-rule">الضحك (مذكور)</span>
+    <br><span class="ex-word">المشبَّه به المحذوف:</span> <span class="ex-rule">جيش (محذوف)</span>
+    <br><span class="ex-word">القرينة (اللازمة):</span> <span class="ex-rule">«يفزّ» — لأن الفزع والهجوم من صفات الجيش</span>
+    <br><span class="ex-note">الصورة: كأن الضحك جيش يهجم على القلوب — فيه حركة وحياة!</span>
+  </div>
+
+  <h3>ب- الاستعارة التصريحية — تفصيل</h3>
+  <div class="rule-highlight">
+    <strong>تعريفها:</strong> يُذكر المشبَّه به ويُحذف المشبَّه، وتكون الاستعارة صريحة يُفهَم منها المشبَّه.
+    <br>يعني: «أنا بحذف الشيء الأصلي وبقول اسم اللي شبّهته بيه كأنه هو».
+  </div>
+  <div class="example-box">
+    <span class="ex-title">✦ مثال استعارة تصريحية</span>
+    «واعتصموا بحبل الله» 
+    <br><span class="ex-word">المشبَّه المحذوف:</span> <span class="ex-rule">الدين (محذوف)</span>
+    <br><span class="ex-word">المشبَّه به المذكور:</span> <span class="ex-rule">«حبل» (مذكور صريحاً)</span>
+    <br><span class="ex-note">كأن الدين حبلٌ متين يتمسك به الناس — صورة قوية وحسية</span>
+  </div>
+
+  <div class="ztona-box">
+    <span class="ztona-title">🔑 زتونة الاستعارة — الفرق السريع</span>
+    <strong>المكنية:</strong> المشبَّه موجود ✔ | المشبَّه به محذوف ✘ + يبقى لازمه (القرينة)
+    <br><strong>التصريحية:</strong> المشبَّه محذوف ✘ | المشبَّه به موجود ✔ صريح
+    <br><br>الطريقة السريعة: لو شفت كلمة «أسد» مثلاً بدل الرجل → تصريحية. لو شفت «يزأر» بجوار الرجل → مكنية.
+  </div>
+
+  <div class="quiz-section">
+    <h3>📋 اختبر نفسك — الاستعارة</h3>
+    <div id="quiz2"></div>
+    <button class="dark-toggle" id="checkQuiz2" style="margin-top:18px;">✅ تحقق من الإجابات</button>
+    <div id="quiz2Feedback" class="quiz-feedback"></div>
+  </div>
+</section>
+
+<!-- ═══════════════ CH 3: الكناية ═══════════════ -->
+<section class="chapter" id="ch-m3">
+  <div class="chapter-header">
+    <div class="chapter-icon">📝</div>
+    <h2 class="chapter-title" style="color:#60a5fa;">المبحث الثالث · الكناية (Metonymy)</h2>
+  </div>
+
+  <div class="pullquote font-amiri">
+    لفظ أُطلق وأُريد به لازم معناه الحقيقي بقصد معنى ثانٍ. يعني: «بتقول كلام حقيقي بالظاهر بس تقصد معنى أعمق ورا المعنى».
+  </div>
+
+  <h3>أنواع الكناية الثلاثة</h3>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>1️⃣ كناية عن صفة</h4>
+      <p>الكناية تدل على صفة مدح أو ذم.</p>
+      <p><span class="ex-word">مثال:</span> «فلان طويل النجاد» = (يُقصد إنه كريم)</p>
+    </div>
+    <div class="bio-card">
+      <h4>2️⃣ كناية عن موصوف</h4>
+      <p>الكناية تدل على اسم شخص أو شيء بذكر صفاته بدل اسمه.</p>
+      <p><span class="ex-word">مثال:</span> «يا ابنة اليم» = (يُقصد السفينة)</p>
+    </div>
+    <div class="bio-card">
+      <h4>3️⃣ كناية عن نسبة</h4>
+      <p>يُنسب شيء إلى متصل بالشخص ليدل على الشخص نفسه.</p>
+      <p><span class="ex-word">مثال:</span> «المجد في ركابه» = (يُنسب المجد لملازمه، فيدل على شرفه هو)</p>
+    </div>
+    <div class="bio-card">
+      <h4>✨ سر جمال الكناية (ثابت دائماً)</h4>
+      <p>«<strong>الإتيان بالمعنى مصحوباً بالدليل عليه في إيجاز وتجسيم</strong>»</p>
+      <p>ده الجواب الثابت في أي امتحان يسألك عن سر جمال الكناية.</p>
+    </div>
+  </div>
+
+  <div class="ztona-box">
+    <span class="ztona-title">🔑 زتونة الكناية — كيف تُميّزها في النص</span>
+    الكناية = الكلام يُحمل على المعنى الحرفي ظاهرياً، لكن يُقصد به معنى آخر أعمق.
+    <br>اسأل نفسك: «هل يمكن أن يكون المعنى الحرفي هو المقصود؟»
+    <br>لو الإجابة لا أو أن هناك معنى أعمق ← إنت أمام كناية.
+    <br>لو المعنى الحرفي مستحيل تماماً ← إنت أمام استعارة.
+  </div>
+
+  <div class="quiz-section">
+    <h3>📋 اختبر نفسك — الكناية</h3>
+    <div id="quiz3"></div>
+    <button class="dark-toggle" id="checkQuiz3" style="margin-top:18px;">✅ تحقق من الإجابات</button>
+    <div id="quiz3Feedback" class="quiz-feedback"></div>
+  </div>
+</section>
+
+<!-- ═══════════════ CH 4: المجاز المرسل ═══════════════ -->
+<section class="chapter" id="ch-m4">
+  <div class="chapter-header">
+    <div class="chapter-icon">🔄</div>
+    <h2 class="chapter-title" style="color:#34d399;">المبحث الرابع · المجاز المرسل</h2>
+  </div>
+
+  <div class="pullquote font-amiri">
+    كلمة استُخدمت في غير معناها الأصلي لعلاقة غير المشابهة، وأهم علاقاته:
+  </div>
+
+  <h3>علاقات المجاز المرسل الأربع الأساسية</h3>
+  <table class="table-bio">
+    <tr><th>العلاقة</th><th>الشرح</th><th>المثال</th></tr>
+    <tr>
+      <td><strong>الجزئية</strong></td>
+      <td>ذُكر الجزء وأُريد الكل (هو قال خطية كلمة بس ذكر الجزء «الكلمة»)</td>
+      <td>«ألقى الخطيب الكلمةَ» = أُريد خطبة كاملة بذكر الجزء «كلمة»</td>
+    </tr>
+    <tr>
+      <td><strong>الكلية</strong></td>
+      <td>ذُكر الكل وأُريد الجزء (أنت شربتَ ماء النيل = أنت شربتَ جزءاً منه)</td>
+      <td>«شربتُ ماء النيل» = شربت جرعة، لا النهر كله</td>
+    </tr>
+    <tr>
+      <td><strong>المحلية</strong></td>
+      <td>ذُكر المكان وأُريد أهله أو ساكنوه</td>
+      <td>«وأسأل أهل القرية» = أسأل أهل القرية، لا الحجارة</td>
+    </tr>
+    <tr>
+      <td><strong>السببية</strong></td>
+      <td>ذُكر السبب وأُريد المسبَّب (أي فضل والد هو يد الفضل)</td>
+      <td>«أنعم الله علينا بيده» = بفضله وكرمه</td>
+    </tr>
+  </table>
+
+  <div class="ztona-box">
+    <span class="ztona-title">🔑 زتونة المجاز المرسل — الفرق عن الاستعارة</span>
+    <strong>الاستعارة:</strong> العلاقة بين المشبَّه والمشبَّه به هي <u>المشابهة</u> دائماً.
+    <br><strong>المجاز المرسل:</strong> العلاقة <u>أي علاقة غير المشابهة</u> (جزء/كل، مكان/ساكن، سبب/نتيجة...).
+    <br><br>لو الكلمة مُستعملة في غير معناها الحقيقي بسبب التشابه ← استعارة.
+    <br>لو الكلمة مُستعملة في غير معناها الحقيقي بسبب علاقة أخرى ← مجاز مرسل.
+  </div>
+
+  <div class="quiz-section">
+    <h3>📋 اختبر نفسك — المجاز المرسل</h3>
+    <div id="quiz4"></div>
+    <button class="dark-toggle" id="checkQuiz4" style="margin-top:18px;">✅ تحقق من الإجابات</button>
+    <div id="quiz4Feedback" class="quiz-feedback"></div>
+  </div>
+</section>
+
+<!-- ═══════════════ CH 5: المحسنات المعنوية ═══════════════ -->
+<section class="chapter" id="ch-m5">
+  <div class="chapter-header">
+    <div class="chapter-icon">💎</div>
+    <h2 class="chapter-title" style="color:#fb923c;">المبحث الخامس · المحسنات البديعية — المعنوية</h2>
+  </div>
+
+  <span class="school-badge" style="background:rgba(251,146,60,0.1);color:#fb923c;border:1px solid rgba(251,146,60,0.4);">وظيفتها: إثارة الذهن وجذب الانتباه</span>
+
+  <div class="pullquote font-amiri">
+    المحسنات البديعية هي «الـ CSS والـ Animations» — وظيفتها تُزيّن الكلام وتجعل الكلام يخلي الذهن يتفاعل بقوة.
+    في المنهج: بنقسم المحسنات لنوعين: <strong>(اللفظية)</strong> و<strong>(المعنوية)</strong>.
+  </div>
+
+  <h3>أولاً: المحسنات المعنوية (بتتعلب على المعنى والذهن)</h3>
+  <p style="font-family:'Amiri',serif;font-size:17px;line-height:2.2;">دي وظيفتها «إثارة الذهن وجذب الانتباه».</p>
+
+  <h3>1. الطباق — التضاد</h3>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>تعريفه</h4>
+      <p>هو الجمع بين متضادين في جملة واحدة.</p>
+      <p><span class="ex-word">أنواعه:</span></p>
+      <ul>
+        <li><strong>إيجاب:</strong> العلم × الجهل</li>
+        <li><strong>سلب:</strong> (يعلمون × لا يعلمون)</li>
+      </ul>
+    </div>
+    <div class="bio-card">
+      <h4>غرضه البلاغي</h4>
+      <p>يجعل جملة عكس جملة — فيوضح المعنى ويُبيّن الفكرة بشكل حاد وقوي.</p>
+      <p><span class="ex-word">مثال:</span> «يحل لهم الطيبات ويحرّم عليهم الخبائث»</p>
+    </div>
+  </div>
+
+  <h3>2. المقابلة</h3>
+  <div class="rule-highlight">
+    هي ذكر كلمة أو أكثر ثم مقابلتها بضدها بنفس الترتيب.
+    <br><span style="color:var(--muted);">الفرق: الطباق كلمتان متضادتان — المقابلة جملتان أو أكثر في مقابل بعضهم.</span>
+    <br><span class="ex-word">مثال:</span> «ضحك بعضهم وبكى الآخرون» + أضداد موازية لبعضها.
+    <br><span class="ex-note">مثال أوضح: «أبيات شعراء كالقصور، ولـ قصور بعضهم كالشعراء»</span>
+  </div>
+
+  <h3>3. التورية</h3>
+  <div class="rule-highlight">
+    لفظ له معنيان: <strong>معنى قريب</strong> (مش هو المقصود) و<strong>معنى بعيد</strong> (هو المقصود الحقيقي).
+    <br>الكلمة الواحدة لها معنيان بينهم مسافة!
+    <br><span class="ex-word">مثال:</span> «أبيات شعر وارعة» → المعنى القريب: بيوت | المعنى البعيد: أبيات شعرية
+  </div>
+
+  <h3>4. مراعاة النظير (ائتلاف)</h3>
+  <div class="rule-highlight">
+    كلمات تتكلم في بيئة واحدة — يجمع الخيل والليل والبيداء معرفتي والسيف والرمح والقلم (الفارس مثلاً) مراعاة قريبة وبعيدة.
+    <br><span class="ex-word">مثال:</span> «الخيل والليل والبيداء تعرفني والسيف والرمح والقرطاس والقلم»
+  </div>
+
+  <h3>5. الالتفات</h3>
+  <div class="rule-highlight">
+    الانتقال من ضمير لضمير آخر: (أنا ← أنت) أو (هو ← نحن). يعني ما نتكلم عن نفسك بـ «هو»، وبعدين بـ «أنا».
+    <br><span class="ex-word">مثال:</span> «(إيَّاك نعبد) ← التحول من ضمير الغيبة (الله) إلى ضمير المخاطب (إياك)»
+  </div>
+
+  <div class="quiz-section">
+    <h3>📋 اختبر نفسك — المحسنات المعنوية</h3>
+    <div id="quiz5"></div>
+    <button class="dark-toggle" id="checkQuiz5" style="margin-top:18px;">✅ تحقق من الإجابات</button>
+    <div id="quiz5Feedback" class="quiz-feedback"></div>
+  </div>
+</section>
+
+<!-- ═══════════════ CH 6: المحسنات اللفظية ═══════════════ -->
+<section class="chapter" id="ch-m6">
+  <div class="chapter-header">
+    <div class="chapter-icon">🎵</div>
+    <h2 class="chapter-title" style="color:#f87171;">المبحث السادس · المحسنات البديعية — اللفظية</h2>
+  </div>
+
+  <span class="school-badge" style="background:rgba(248,113,113,0.1);color:#f87171;border:1px solid rgba(248,113,113,0.4);">ثانياً: المحسنات اللفظية (بتتعلب على الموسيقى)</span>
+
+  <div class="pullquote font-amiri">
+    دي وظيفتها «تنطبع جرساً موسيقياً يطرب للأذان» — المحسن الموسيقي يُضيف «جرس» للكلام يجعله يُغني.
+  </div>
+
+  <h3>1. في الشعر فقط:</h3>
+
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>⚡ التصوير</h4>
+      <p>هو نهاية الشطر الأول في أول بيت في القصيدة تكون في نهاية الشطر الثاني.</p>
+      <p><span class="ex-word">مثال:</span> «مثال شوقي: الثهار والنيل والبيداء .. أنسى ورأيامٌ أيام أنسى»</p>
+    </div>
+    <div class="bio-card">
+      <h4>⚡ حسن التقسيم</h4>
+      <p>تقطيع البيت إلى وحدات متوازية ومتساوية في الطول والموسيقى.</p>
+      <p><span class="ex-word">مثال:</span> «مُنفرد بصباياتي — مُنفرد بكآبتي — مُنفرد بعدائي — مُنفرد بمعاناتي»</p>
+    </div>
+  </div>
+
+  <h3>2. في الشعر فقط (مع تفصيل):</h3>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>🎵 السجع</h4>
+      <p>توافق نهايات الجمل في الحرف الأخير. (من غير ما يكون في موسيقى بالضرورة)</p>
+      <p><span class="ex-word">مثال:</span> «إنك من عاش مات، ومن مات فات»</p>
+    </div>
+    <div class="bio-card">
+      <h4>🎵 الازدواج</h4>
+      <p>توازن الجمل في الطول والموسيقى (من غير ما يكون لازم سجع بالضرورة).</p>
+      <p><span class="ex-word">مثال:</span> «الزيتات» كان بارس في فيه بالتكافل الاجتماعي</p>
+    </div>
+  </div>
+
+  <h3>3. في الشعر والنثر:</h3>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>🔤 الجناس</h4>
+      <p>كلمتين متقاربتان في النطق مختلفتان في المعنى.</p>
+      <ul>
+        <li><strong>جناس تام:</strong> كلمتان متطابقتان في الحروف (الخيل والخير)</li>
+        <li><strong>جناس ناقص:</strong> اختلاف في حرف أو ترتيب أو شكل (الخيل والخير)</li>
+      </ul>
+    </div>
+    <div class="bio-card">
+      <h4>🔤 التورية</h4>
+      <p>إثارة الذهن بالتلاعب بالألفاظ والمعاني (ذُكرت في المعنوية أيضاً).</p>
+      <p><span class="ex-word">مثال:</span> «إنك من بلاد المغرب» في (بلاد المغرب العربي / الغروب والأفول)</p>
+    </div>
+  </div>
+
+  <h3>📊 جدول ملخص «الديلر» لعلامات الامتحان</h3>
+  <div class="comp-wrap">
+    <table class="table-bio">
+      <tr><th>المحسن</th><th>مكانه</th><th>وظيفته</th></tr>
+      <tr><td><strong>طباق / مقابلة</strong></td><td>شعر ونثر</td><td>توضيح المعنى وتوكيده</td></tr>
+      <tr><td><strong>سجع / ازدواج</strong></td><td>نثر فقط</td><td>جرس موسيقي</td></tr>
+      <tr><td><strong>تصوير / حسن تقسيم</strong></td><td>شعر فقط</td><td>جرس موسيقي</td></tr>
+      <tr><td><strong>جناس</strong></td><td>شعر ونثر</td><td>جرس موسيقي</td></tr>
+      <tr><td><strong>تورية</strong></td><td>شعر ونثر</td><td>إثارة الذهن</td></tr>
+    </table>
+  </div>
+
+  <div class="quiz-section">
+    <h3>📋 اختبر نفسك — المحسنات اللفظية</h3>
+    <div id="quiz6"></div>
+    <button class="dark-toggle" id="checkQuiz6" style="margin-top:18px;">✅ تحقق من الإجابات</button>
+    <div id="quiz6Feedback" class="quiz-feedback"></div>
+  </div>
+</section>
+
+<!-- ═══════════════ CH 7: علم المعاني ═══════════════ -->
+<section class="chapter" id="ch-m7">
+  <div class="chapter-header">
+    <div class="chapter-icon">🧠</div>
+    <h2 class="chapter-title" style="color:#22d3ee;">المبحث السابع والأخير · علم المعاني</h2>
+  </div>
+
+  <div class="pullquote font-amiri">
+    وصلنا لآخر ليفل في البلاغة، وهو «علم المعاني». ده العلم الذي يهتم بـ «بناء الجملة» وإزاي الكاتب يختار أساليب معينة عشان يوصل مشاعره أو يؤكد فكرته.
+    في المنهج: «علم المعاني» مقسَّم لأربع نقاط أساسية.
+  </div>
+
+  <h3>1. الأساليب (الخبرية والإنشائية)</h3>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>الأسلوب الإنشائي — نوعان</h4>
+      <p><strong>طلبي:</strong> أمر، نهي، استفهام، نداء، تمنّي.</p>
+      <p><strong>غير طلبي:</strong> مدح وذم، قسم، تعجب، كم.</p>
+      <p><span class="ex-note">غرضه: دائماً يُثير الذهن ويجذب الانتباه ويُعبّر عن عاطفة.</span></p>
+    </div>
+    <div class="bio-card">
+      <h4>الأسلوب الخبري</h4>
+      <p>جملة عادية تحتمل الصدق أو الكذب (جملة خبرية).</p>
+      <p>غرضه: ثابت — التقرير والتوكيد أو الإخبار البسيط.</p>
+      <p><span class="ex-word">مثال:</span> «يكون الشاعر يقول حقائق نقاش ثابتة»</p>
+    </div>
+  </div>
+  <div class="rule-highlight">
+    <strong>أسلوب خبري لفظاً إنشائي معنى:</strong> جملة شكلها خبري بس تقصد به إنشاء.
+    <br><span class="ex-word">مثال:</span> «جزاك الله خيراً» أو «رحمه الله». غرضه: دائماً الدعاء.
+  </div>
+
+  <h3>2. أسلوب القصر (التخصيص والتوكيد)</h3>
+  <div class="rule-highlight">
+    ده «الكود» الذي به حبس المعنى في حاجة واحدة بقصد خاص. طرقه الشهيرة:
+  </div>
+  <table class="table-bio">
+    <tr><th>الطريقة</th><th>المثال</th><th>الغرض</th></tr>
+    <tr><td><strong>النفي والاستثناء</strong></td><td>«ما محمد إلا رسول»</td><td>حصر + توكيد</td></tr>
+    <tr><td><strong>إنما</strong></td><td>«إنما المؤمنون إخوة»</td><td>حصر + توكيد</td></tr>
+    <tr><td><strong>التقديم والتأخير</strong></td><td>«ما حقه التأخير يُقدَّم»: «إيَّاك نعبد» ← قدَّم المفعول</td><td>التخصيص والتوكيد</td></tr>
+    <tr><td><strong>العطف بـ(لا، بل، لكن)</strong></td><td>«ما الفخر بالأنساب بل بالتقوى»</td><td>التخصيص والتوكيد</td></tr>
+    <tr><td><strong>تعريف الطرفين</strong></td><td>«أنت الخصم» (المبتدأ والخبر معرفة)</td><td>التخصيص والتوكيد</td></tr>
+  </table>
+
+  <h3>3. الإيجاز والإطناب</h3>
+  <div class="bio-grid">
+    <div class="bio-card">
+      <h4>✂️ الإيجاز</h4>
+      <p>«قصر الكلام مع كثرة المعنى» — أي: Short code في لغة البرمجة!</p>
+      <ul>
+        <li><strong>إيجاز قصر:</strong> جملة قصيرة معناها كبير (مثل الأمثال والحِكم)</li>
+        <li><strong>إيجاز حذف:</strong> حذف حرف أو كلمة لازمة فيُفهم من السياق</li>
+      </ul>
+    </div>
+    <div class="bio-card">
+      <h4>📖 الإطناب</h4>
+      <p>زيادة في الكلام لفائدة — «تطويل» بس له هدف بلاغي.</p>
+      <p>صوره: الاعتراض، التكرار، التذييل، ذكر الخاص بعد العام أو العكس.</p>
+    </div>
+  </div>
+
+  <h3>4. التوكيد (وسائله)</h3>
+  <div class="rule-highlight">
+    إذا الشاعر بيأكد كلامه؛ بيستخدم:
+    <br>• <strong>(إنّ، أنّ، قد + الماضي، لام التوكيد، نون التوكيد، المفعول المطلق)</strong>
+    <br>وظيفته: تثبيت المعنى وإقناع المتلقي.
+  </div>
+
+  <div class="ztona-box">
+    <span class="ztona-title">🔑 ملخص «الديلر» الشامل لعلم المعاني</span>
+    • لقيت (أمر/نهي/تمني) ← إنشائي (إثارة الذهن).
+    <br>• لقيت جملة عادية ← خبري (تقرير ووصف).
+    <br>• لقيت (إنما) أو (نفي واستثناء) ← قصر (تخصيص وتوكيد).
+    <br>• لقيت كلام محذوف ويُفهم من السياق ← إيجاز.
+    <br>• لقيت (إنّ أو قد أو لام) ← توكيد.
+  </div>
+
+  <div class="quiz-section">
+    <h3>📋 اختبر نفسك — علم المعاني</h3>
+    <div id="quiz7"></div>
+    <button class="dark-toggle" id="checkQuiz7" style="margin-top:18px;">✅ تحقق من الإجابات</button>
+    <div id="quiz7Feedback" class="quiz-feedback"></div>
+  </div>
+</section>
+
+</div><!-- /container -->
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="footer-main">
+  <div class="footer-inner">
+    <span class="footer-brand-name">『 ÄḶ.ḊЁḶṚ 』<br>&amp;<br>『 Ḷ.Ö.Ṛ.Ḋ 』</span>
+    <div class="footer-tagline"> مرجع البلاغة بالكامل · الثانوية العامة المصرية 2026</div>
+    <div class="footer-divider"></div>
+    <div class="footer-buttons">
+      <a href="https://wa.me/+201557326736?text=ازيك+يا+『 ÄḶ.ḊЁḶṚ 』+كونت+عايز/ه+حاجه+عن+التطبيق" target="_blank" class="footer-btn">تواصل مع 『 ÄḶ.ḊЁḶṚ 』 واتساب 📨</a>
+      <a href="https://t.me/al_delr_2" target="_blank" class="footer-btn">تواصل مع 『 ÄḶ.ḊЁḶṚ 』 تيليجرام 📩</a>
+    </div>
+    <br><hr style="border-color:rgba(255,255,255,0.06);"><br>
+    <div class="footer-buttons">
+      <a href="https://wa.me/+201221143060?text=ازيك+يا+​『 Ḷ.Ö.Ṛ.Ḋ 』+كونت+عايز/ه+حاجه+عن+التطبيق+او+الويب+سايد+بتاع+المواد" target="_blank" class="footer-btn">تٌوٌآصّلَ مًعٌ 『 Ḷ.Ö.Ṛ.Ḋ 』وٌتٌسِآبً 📨</a>
+      <a href="https://t.me/hkrroy" target="_blank" class="footer-btn">تٌوٌآصّلَ مًعٌ 『 Ḷ.Ö.Ṛ.Ḋ 』تٌيَلَيَجّرآمً 📩</a>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-copy">جميع الحقوق محفوظة © 2026 لـ <span style="color:#fbbf24;">『 ÄḶ.ḊЁḶṚ 』& 『 Ḷ.Ö.Ṛ.Ḋ 』</span><br>صُمِّم لمساعدة طلاب الثانوية العامة ·   ♥</div>
+  </div> 
+  
+  <center>
+   <div><span style="color: greenyellow;">بالتوفيق لل جميع ♡<br>
+ 𝑮𝒐𝒐𝒅 𝒍𝒖𝒄𝒌 𝒕𝒐 𝒆𝒗𝒆𝒓𝒚𝒐
+ 𝒏𝒆 ♡<span><center>
+</footer>
+
+<!-- ═══════════════ SCRIPTS ═══════════════ -->
+<script>
+// Dark Mode
+const dt = document.getElementById('darkModeToggle');
+if(dt) dt.addEventListener('click', () => {
+  document.body.classList.toggle('dark');
+  dt.innerHTML = document.body.classList.contains('dark') ? '☀️ وضع نهاري' : '🌙 وضع ليلي';
+});
+
+// Progress Bar
+window.addEventListener('scroll', () => {
+  const ws = document.documentElement.scrollTop;
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  const pb = document.getElementById('progressBar');
+  if(pb) pb.style.width = (ws/h)*100 + '%';
+});
+
+// Search
+const si = document.getElementById('searchInput');
+const sb = document.getElementById('searchBtn');
+const rd = document.getElementById('searchResults');
+
+function doSearch() {
+  const t = si.value.trim();
+  if(rd) { rd.innerHTML = ''; rd.style.display = 'none'; }
+  if(!t) return;
+  document.querySelectorAll('.highlight').forEach(el => {
+    const p = el.parentNode;
+    p.replaceChild(document.createTextNode(el.textContent), el);
+    p.normalize();
+  });
+  const cont = document.querySelector('.container');
+  if(!cont) return;
+  const walker = document.createTreeWalker(cont, NodeFilter.SHOW_TEXT, null);
+  const nodes = [];
+  while(walker.nextNode()) nodes.push(walker.currentNode);
+  const matches = [];
+  nodes.forEach(node => {
+    if(node.parentElement.tagName === 'SCRIPT' || node.parentElement.classList?.contains('highlight')) return;
+    const rx = new RegExp(`(${t})`, 'gi');
+    if(rx.test(node.textContent)) {
+      const sp = document.createElement('span');
+      sp.innerHTML = node.textContent.replace(new RegExp(`(${t})`, 'gi'), `<mark class="highlight" style="background:#d4a017;color:#000;border-radius:4px;padding:0 3px;">$1</mark>`);
+      node.parentNode.replaceChild(sp, node);
+      const sec = sp.closest('.chapter,.bio-card,p');
+      if(sec && !matches.includes(sec)) matches.push(sec);
+    }
+  });
+  if(matches.length && rd) {
+    rd.style.display = 'block';
+    matches.slice(0, 8).forEach((sec, i) => {
+      const li = document.createElement('li');
+      li.textContent = (sec.classList.contains('chapter') ? sec.querySelector('h2')?.textContent : sec.textContent.slice(0, 60)) || `نتيجة ${i+1}`;
+      li.addEventListener('click', () => { sec.scrollIntoView({behavior:'smooth',block:'center'}); rd.style.display='none'; });
+      rd.appendChild(li);
+    });
+  }
+}
+if(sb) sb.addEventListener('click', doSearch);
+if(si) si.addEventListener('keypress', e => { if(e.key==='Enter') doSearch(); });
+
+// Quiz Builder
+function buildQuiz(cid, qs) {
+  const c = document.getElementById(cid);
+  if(!c) return;
+  let h = '';
+  qs.forEach((q, i) => {
+    h += `<div class="quiz-question">${i+1}. ${q.q}</div><div class="quiz-options">`;
+    q.options.forEach((o, j) => {
+      h += `<label><input type="radio" name="${cid}_${i}" value="${j}"> ${o}</label>`;
+    });
+    h += `</div>`;
+  });
+  c.innerHTML = h;
+}
+
+function checkQuiz(qs, cid, fid) {
+  let s = 0;
+  qs.forEach((q, i) => {
+    const sel = document.querySelector(`input[name="${cid}_${i}"]:checked`);
+    if(sel && parseInt(sel.value) === q.correct) s++;
+  });
+  const f = document.getElementById(fid);
+  if(f) {
+    f.textContent = `نتيجتك: ${s} / ${qs.length}`;
+    if(s === qs.length) f.textContent += ' 🏆 ممتاز!';
+    else if(s >= qs.length * 0.7) f.textContent += ' 👍 جيد جداً!';
+    else f.textContent += ' 📚 راجع المادة مرة ثانية.';
+  }
+}
+
+// ─── QUIZZES DATA ───
+
+const q1 = [
+  {q:'ما هي أركان التشبيه الأربعة؟', options:['المشبَّه والمشبَّه به والأداة ووجه الشبه','المشبَّه والأداة فقط','المشبَّه به ووجه الشبه فقط','المشبَّه والمشبَّه به والأداة'], correct:0},
+  {q:'في «الجندي أسدٌ»، ما نوع التشبيه؟', options:['مفصَّل','مُجمَل','بليغ','تمثيلي'], correct:2},
+  {q:'ما المقصود بوجه الشبه؟', options:['الأداة التي تربط المشبَّه بالمشبَّه به','الصفة المشتركة بين المشبَّه والمشبَّه به','المشبَّه نفسه','المشبَّه به'], correct:1},
+  {q:'تشبيه حالة بحالة كاملة — ما اسمه؟', options:['تشبيه مُجمَل','تشبيه بليغ','تشبيه تمثيلي','تشبيه ضمني'], correct:2},
+  {q:'ما «سر جمال التشبيه» عندما يُشبَّه شيء جامد بإنسان؟', options:['التجسيم','التوضيح','التشخيص','الإيجاز'], correct:2}
+];
+buildQuiz('quiz1', q1);
+document.getElementById('checkQuiz1')?.addEventListener('click', () => checkQuiz(q1, 'quiz1', 'quiz1Feedback'));
+
+const q2 = [
+  {q:'الاستعارة في الأصل هي:', options:['كناية مختصرة','تشبيه بليغ حُذف أحد طرفيه','مجاز مرسل','طباق'], correct:1},
+  {q:'في «الضحك يفزّ القلوبَ» — ما نوع الاستعارة؟', options:['تصريحية','مكنية','كناية','مجاز مرسل'], correct:1},
+  {q:'الاستعارة المكنية — ما الذي يُذكر فيها؟', options:['يُذكر المشبَّه به ويُحذف المشبَّه','يُذكر المشبَّه ويُحذف المشبَّه به مع إبقاء لازمه','يُذكر كلاهما','يُحذف كلاهما'], correct:1},
+  {q:'في «واعتصموا بحبل الله» — «حبل» استعارة تصريحية عن:', options:['الحبل الحقيقي','الأمل','الدين والعهد بالله','العبادة'], correct:2},
+  {q:'كيف تُميّز الاستعارة التصريحية بسرعة؟', options:['المشبَّه موجود والمشبَّه به محذوف','المشبَّه محذوف والمشبَّه به موجود صريح','كلاهما موجود بينهما أداة','لا يوجد وجه شبه'], correct:1}
+];
+buildQuiz('quiz2', q2);
+document.getElementById('checkQuiz2')?.addEventListener('click', () => checkQuiz(q2, 'quiz2', 'quiz2Feedback'));
+
+const q3 = [
+  {q:'ما تعريف الكناية؟', options:['تشبيه يُحذف منه طرف','لفظ أُريد به لازم معناه الحقيقي','استخدام الكلمة في غير معناها الأصلي','جمع متضادين في جملة'], correct:1},
+  {q:'«فلان طويل النجاد» — هذه كناية عن:', options:['كناية عن موصوف','كناية عن نسبة','كناية عن صفة','كناية عن فعل'], correct:2},
+  {q:'«يا ابنة اليم» — هذه كناية عن:', options:['كناية عن صفة','كناية عن موصوف (السفينة)','كناية عن نسبة','طباق'], correct:1},
+  {q:'ما سر جمال الكناية الثابت دائماً في الامتحان؟', options:['التشخيص والتجسيم','الإتيان بالمعنى مصحوباً بالدليل عليه في إيجاز وتجسيم','الإيجاز البليغ فقط','التشبيه الضمني'], correct:1},
+  {q:'ما الفرق بين الكناية والاستعارة؟', options:['لا فرق بينهما','في الكناية يمكن حمل اللفظ على معناه الحرفي، في الاستعارة المعنى الحرفي مستحيل','الاستعارة أقوى بلاغياً دائماً','الكناية للشعر فقط'], correct:1}
+];
+buildQuiz('quiz3', q3);
+document.getElementById('checkQuiz3')?.addEventListener('click', () => checkQuiz(q3, 'quiz3', 'quiz3Feedback'));
+
+const q4 = [
+  {q:'ما المجاز المرسل؟', options:['تشبيه حُذف أحد طرفيه','كلمة استُخدمت في غير معناها الأصلي لعلاقة غير المشابهة','كناية عن نسبة','جناس تام'], correct:1},
+  {q:'«ألقى الخطيب الكلمةَ» — ما علاقة المجاز المرسل؟', options:['الكلية','الجزئية','المحلية','السببية'], correct:1},
+  {q:'«شربتُ ماء النيل» — ما علاقة المجاز المرسل؟', options:['الجزئية','الكلية','السببية','المحلية'], correct:1},
+  {q:'«وأسأل أهل القرية» — ما علاقة المجاز المرسل؟', options:['الجزئية','الكلية','المحلية','السببية'], correct:2},
+  {q:'ما الفرق الجوهري بين الاستعارة والمجاز المرسل؟', options:['لا فرق','في الاستعارة العلاقة المشابهة، في المجاز المرسل العلاقة غير المشابهة','الاستعارة للشعر والمجاز للنثر','المجاز أقدم من الاستعارة'], correct:1}
+];
+buildQuiz('quiz4', q4);
+document.getElementById('checkQuiz4')?.addEventListener('click', () => checkQuiz(q4, 'quiz4', 'quiz4Feedback'));
+
+const q5 = [
+  {q:'ما الطباق؟', options:['ذكر كلمتين متجانستين','الجمع بين ضدين في جملة واحدة','تحسين الجملة بالسجع','ذكر كلمة ومقابلتها بمثلها'], correct:1},
+  {q:'«يعلمون × لا يعلمون» — ما نوع الطباق؟', options:['طباق إيجاب','طباق سلب','مقابلة','التفات'], correct:1},
+  {q:'ما الفرق بين الطباق والمقابلة؟', options:['لا فرق','الطباق كلمتان متضادتان، المقابلة جملتان أو أكثر في مقابل بعضهم بالترتيب','المقابلة في الشعر فقط','الطباق أقوى بلاغياً دائماً'], correct:1},
+  {q:'«الانتقال من ضمير إلى ضمير آخر» — ما اسم هذا المحسن؟', options:['التورية','مراعاة النظير','الالتفات','الطباق'], correct:2},
+  {q:'لفظ له معنى قريب (غير مقصود) ومعنى بعيد (مقصود) — ما اسمه؟', options:['الطباق','المقابلة','التورية','الجناس'], correct:2}
+];
+buildQuiz('quiz5', q5);
+document.getElementById('checkQuiz5')?.addEventListener('click', () => checkQuiz(q5, 'quiz5', 'quiz5Feedback'));
+
+const q6 = [
+  {q:'السجع والازدواج يكونان في:', options:['الشعر فقط','النثر فقط','الشعر والنثر معاً','المسرحية فقط'], correct:1},
+  {q:'الجناس التام هو:', options:['كلمتان تختلفان في حرف واحد','كلمتان متطابقتان في الحروف ومختلفتان في المعنى','كلمتان متقاربتان في الصوت فقط','توافق نهايات الجمل'], correct:1},
+  {q:'توافق نهايات الجمل في الحرف الأخير — ما اسمه في النثر؟', options:['الجناس','التصوير','السجع','الازدواج'], correct:2},
+  {q:'التصوير وحسن التقسيم يكونان في:', options:['النثر فقط','الشعر فقط','الشعر والنثر','الخطابة فقط'], correct:1},
+  {q:'ما وظيفة المحسنات اللفظية؟', options:['إثارة الذهن وجذب الانتباه','تنطبع جرساً موسيقياً يطرب للأذان','توضيح المعنى وتفسيره','تجميل الألفاظ فقط'], correct:1}
+];
+buildQuiz('quiz6', q6);
+document.getElementById('checkQuiz6')?.addEventListener('click', () => checkQuiz(q6, 'quiz6', 'quiz6Feedback'));
+
+const q7 = [
+  {q:'ما الفرق بين الأسلوب الخبري والإنشائي؟', options:['لا فرق','الخبري يحتمل الصدق والكذب، الإنشائي لا يحتمل ذلك','الإنشائي أقل شيوعاً','الخبري للشعر فقط'], correct:1},
+  {q:'«إيَّاك نعبد» — ما الأسلوب البلاغي هنا؟', options:['الطباق','القصر بالتقديم والتأخير','الإطناب','الجناس'], correct:1},
+  {q:'«ما محمد إلا رسول» — ما أسلوب القصر المستخدم؟', options:['إنما','التقديم والتأخير','النفي والاستثناء','تعريف الطرفين'], correct:2},
+  {q:'«قصر الكلام مع كثرة المعنى» — ما اسم هذا الأسلوب؟', options:['الإطناب','التوكيد','الإيجاز','القصر'], correct:2},
+  {q:'لماذا يستخدم الكاتب التوكيد؟', options:['لتقصير الكلام','لتثبيت المعنى وإقناع المتلقي','لجعل الكلام موسيقياً','لتجنب التكرار'], correct:1}
+];
+buildQuiz('quiz7', q7);
+document.getElementById('checkQuiz7')?.addEventListener('click', () => checkQuiz(q7, 'quiz7', 'quiz7Feedback'));
+</script>
+</body>
+</html>
